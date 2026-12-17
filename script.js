@@ -1,6 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = document.querySelectorAll('.hero-copy, .hero-card, .about > div:nth-child(2), .impact-item, .work-card, .role, .stack-grid article');
+  const revealTargets = document.querySelectorAll('.sec-banner, .hero-copy, .hero-card, .about > div:nth-child(2), .impact-item, .work-card, .role, .stack-grid article');
 
   revealTargets.forEach((item) => item.classList.add('reveal'));
   if (reduceMotion || !('IntersectionObserver' in window)) {
