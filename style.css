@@ -165,3 +165,6 @@ body{background:radial-gradient(ellipse at 15% -10%,rgba(34,211,197,.12),transpa
 @media(max-width:900px){.toc{grid-template-columns:repeat(2,1fr)}.hero-net{inset:10px 0 auto auto;width:80vw;opacity:.3}}
 @media(max-width:760px){.results,.widget-grid,.guest-grid{grid-template-columns:1fr}.sec-num{font-size:24px}.sec-title{font-size:17px}.sec-dot{display:none}.chips span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-net line,.hero-net circle,.hello:after,.hero-name,.live-dot,.sec-dot,.work-card:after,.stack-grid article:after,.impact-grid:after{animation:none!important}.sec-line{transform:none!important;transition:none}}
+
+/* Keep full-bleed section backgrounds from causing sideways scroll. */
+html,body{overflow-x:clip}
