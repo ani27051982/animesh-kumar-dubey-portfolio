@@ -153,6 +153,7 @@ body{background:radial-gradient(ellipse at 15% -10%,rgba(34,211,197,.12),transpa
 .spotlight{display:grid;gap:4px}.spotlight .art-scroll{margin-top:12px}
 .widget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px;align-items:start}
 .widget-grid img{width:100%;height:auto;border:1px solid var(--edge);border-radius:10px;background:#0B1324}
+.widget-grid .wide{grid-column:1/-1;justify-self:center;max-width:calc(50% - 7px)}
 .guest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
 .guest-grid img{width:100%;height:auto;display:block;transition:transform .25s ease}.guest-grid a:hover img{transform:translateY(-3px)}
 .wave{line-height:0;background:var(--bg)}.wave img{width:100%;height:auto;display:block}
@@ -163,7 +164,7 @@ body{background:radial-gradient(ellipse at 15% -10%,rgba(34,211,197,.12),transpa
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}75%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
 @keyframes spin-ang{to{--ang:360deg}}
 @media(max-width:900px){.toc{grid-template-columns:repeat(2,1fr)}.hero-net{inset:10px 0 auto auto;width:80vw;opacity:.3}}
-@media(max-width:760px){.results,.widget-grid,.guest-grid{grid-template-columns:1fr}.sec-num{font-size:24px}.sec-title{font-size:17px}.sec-dot{display:none}.chips span{font-size:10px}}
+@media(max-width:760px){.results,.widget-grid,.guest-grid{grid-template-columns:1fr}.sec-num{font-size:24px}.sec-title{font-size:17px}.sec-dot{display:none}.chips span{font-size:10px}.widget-grid .wide{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-net line,.hero-net circle,.hello:after,.hero-name,.live-dot,.sec-dot,.work-card:after,.stack-grid article:after,.impact-grid:after{animation:none!important}.sec-line{transform:none!important;transition:none}}
 
 /* Keep full-bleed section backgrounds from causing sideways scroll. */
