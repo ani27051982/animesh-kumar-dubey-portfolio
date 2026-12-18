@@ -1,0 +1,14 @@
+{
+  "name": "animesh-kumar-dubey-portfolio-tests",
+  "private": true,
+  "description": "Browser tests for script.js (jsdom + vitest). The site itself has no build step.",
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.4"
+  }
+}
