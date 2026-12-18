@@ -169,3 +169,5 @@ body{background:radial-gradient(ellipse at 15% -10%,rgba(34,211,197,.12),transpa
 
 /* Keep full-bleed section backgrounds from causing sideways scroll. */
 html,body{overflow-x:clip}
+
+.card-diagram{display:block;margin:0 0 16px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #2a3a51}.card-diagram img{display:block;width:100%;height:auto}.card-diagram:hover img{opacity:.92}
