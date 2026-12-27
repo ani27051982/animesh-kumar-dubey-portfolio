@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const indexHtml = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../index.html"), "utf8");
 const bodyHtml = indexHtml.match(/<body>([\s\S]*)<\/body>/)[1].replace(/<script[\s\S]*?<\/script>/g, "");
 
+const css = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../style.css"), "utf8");
+
 const REVEAL_SELECTOR =
   ".sec-banner, .hero-copy, .hero-card, .about > div:nth-child(2), .impact-item, .work-card, .role, .stack-grid article";
 
@@ -252,5 +254,38 @@ describe("typewriter", () => {
     await loadPage({ prepare: (doc) => change(doc.querySelector(".typewriter")) });
     expect(vi.getTimerCount()).toBe(0);
     expect(typewriter().textContent).toBe("GenAI, RAG, Agents");
+  });
+});
+
+describe("style.css", () => {
+  // The last value wins, as in the browser: the dark theme follows the older light one.
+  const last = (pattern) => [...css.matchAll(pattern)].at(-1)[1].trim();
+  const hex = (value) => (value.startsWith("var(") ? last(new RegExp(`${value.slice(4, -1)}:(#[0-9a-f]{6})`, "gi")) : value);
+  const luminance = (color) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(color.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+  };
+
+  it("keeps the main buttons readable", () => {
+    const text = hex(last(/(?:^|})\.primary\{(?:[^}]*;)?color:([^;}]+)/gm));
+    const background = hex(last(/(?:^|})\.primary\{(?:[^}]*;)?background:([^;}]+)/gm));
+    const hover = hex(last(/\.primary:hover\{(?:[^}]*;)?background:([^;}]+)/g));
+
+    expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(text, hover)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("hides no entry of the contents list on a phone", () => {
+    document.body.innerHTML = bodyHtml;
+    const hidden = [...css.matchAll(/([^{}]+)\{[^{}]*display:none/g)].map((rule) => rule[1].trim());
+
+    expect(hidden.some((selector) => selector.includes("nav a"))).toBe(true);
+    for (const selector of hidden) expect($$(selector).filter((el) => el.closest(".toc"))).toEqual([]);
   });
 });

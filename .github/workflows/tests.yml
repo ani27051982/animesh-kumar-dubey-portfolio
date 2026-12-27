@@ -6,6 +6,7 @@ on:
     paths:
       - "script.js"
       - "index.html"
+      - "style.css"
       - "tests/**"
       - "package.json"
       - "package-lock.json"
